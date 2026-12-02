@@ -47,7 +47,13 @@ services:
     ports:
       - ${WEB_HTTP_PORT}:80
       #- ${WEB_HTTPS_PORT}:443
-
+    network:
+      - proxy-net
+      
 volumes:
   db_data:
   matomo_data:
+
+networks:
+  proxy-net:
+    external: true

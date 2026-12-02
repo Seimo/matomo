@@ -4,6 +4,7 @@ services:
   db:
     image: mariadb:lts
     command: --max-allowed-packet=64MB
+    container_name: matomo_db
     restart: always
     volumes:
       - db_data:/var/lib/mysql:Z
@@ -19,6 +20,7 @@ services:
 
   app:
     image: matomo:fpm-alpine
+    container_name: matomo_app
     restart: always
     depends_on:
       - db
@@ -36,6 +38,7 @@ services:
 
   web:
     image: nginx:alpine
+    container_name: matomo_web
     restart: always
     depends_on:
       - app
